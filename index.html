@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rent Easy - Indian Home Rental Startup Demo</title>
+  <meta name="description" content="Rent Easy is a college project demo for short-term and long-term home rentals in India." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="light"]{
+      --font-body:'Instrument Sans',system-ui,sans-serif;
+      --font-display:'Playfair Display',Georgia,serif;
+      --text-xs:clamp(.75rem,.7rem + .25vw,.875rem);
+      --text-sm:clamp(.875rem,.8rem + .35vw,1rem);
+      --text-base:clamp(1rem,.95rem + .25vw,1.125rem);
+      --text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);
+      --text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);
+      --text-2xl:clamp(2rem,1.2rem + 2.5vw,3.5rem);
+      --space-1:.25rem;--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;--space-20:5rem;
+      --color-bg:#f7f6f2;--color-surface:#f9f8f5;--color-surface-2:#fbfbf9;--color-surface-offset:#edeae5;--color-border:#d4d1ca;--color-text:#28251d;--color-text-muted:#6f6c66;--color-text-faint:#9e9a93;--color-primary:#01696f;--color-primary-hover:#0c4e54;--color-primary-soft:#dceceb;--color-orange:#da7101;--color-success:#437a22;--color-error:#a13544;--shadow-sm:0 1px 2px rgba(28,25,23,.06);--shadow-md:0 10px 30px rgba(28,25,23,.08);--radius-sm:.5rem;--radius-md:.85rem;--radius-lg:1.25rem;--radius-xl:1.75rem;--content-wide:1200px;
+    }
+    [data-theme="dark"]{
+      --color-bg:#171614;--color-surface:#1c1b19;--color-surface-2:#201f1d;--color-surface-offset:#2a2826;--color-border:#393836;--color-text:#efede7;--color-text-muted:#b3afa6;--color-text-faint:#8b877f;--color-primary:#4f98a3;--color-primary-hover:#75b7c1;--color-primary-soft:#243437;--color-orange:#fdab43;--color-success:#83bd63;--color-error:#dd6974;--shadow-sm:0 1px 2px rgba(0,0,0,.25);--shadow-md:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-body);font-size:var(--text-base);background:var(--color-bg);color:var(--color-text);line-height:1.6}
+    img,svg{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+    button,input,select,textarea{font:inherit;color:inherit}
+    .container{width:min(calc(100% - 2rem),var(--content-wide));margin-inline:auto}
+    .skip-link{position:absolute;left:-999px;top:0;background:var(--color-primary);color:#fff;padding:.75rem 1rem;z-index:1000}
+    .skip-link:focus{left:1rem;top:1rem}
+    .site-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--color-bg) 85%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid color-mix(in srgb,var(--color-text) 10%,transparent)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:.9rem 0}
+    .brand{display:flex;align-items:center;gap:.8rem;font-weight:700}
+    .brand-mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--color-primary),var(--color-orange));display:grid;place-items:center;color:white;box-shadow:var(--shadow-sm)}
+    .brand svg{width:24px;height:24px}
+    .nav-links{display:flex;gap:var(--space-6);align-items:center;list-style:none}
+    .nav-links a{font-size:var(--text-sm);color:var(--color-text-muted)}
+    .nav-links a:hover{color:var(--color-text)}
+    .nav-actions{display:flex;align-items:center;gap:.75rem}
+    .theme-toggle,.menu-toggle{width:44px;height:44px;border-radius:999px;border:1px solid color-mix(in srgb,var(--color-text) 12%,transparent);background:var(--color-surface);cursor:pointer}
+    .menu-toggle{display:none}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;padding:.85rem 1.15rem;border-radius:999px;border:1px solid transparent;cursor:pointer;font-weight:600;transition:.2s ease}
+    .btn-primary{background:var(--color-primary);color:#fff}
+    .btn-primary:hover{background:var(--color-primary-hover)}
+    .btn-secondary{background:var(--color-surface);border-color:color-mix(in srgb,var(--color-text) 12%,transparent)}
+    .hero{padding:clamp(4rem,8vw,7rem) 0 var(--space-12)}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--space-10);align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .8rem;border-radius:999px;background:var(--color-primary-soft);color:var(--color-primary);font-size:var(--text-sm);font-weight:600}
+    h1{font-family:var(--font-display);font-size:var(--text-2xl);line-height:1.04;max-width:12ch;margin-top:var(--space-4)}
+    .hero p{max-width:58ch;color:var(--color-text-muted);margin-top:var(--space-4)}
+    .hero-card{background:var(--color-surface);padding:var(--space-5);border:1px solid color-mix(in srgb,var(--color-text) 10%,transparent);border-radius:var(--radius-xl);box-shadow:var(--shadow-md)}
+    .search-tabs{display:flex;gap:.5rem;margin-bottom:var(--space-4);flex-wrap:wrap}
+    .tab-btn{padding:.7rem 1rem;border-radius:999px;background:transparent;border:1px solid color-mix(in srgb,var(--color-text) 10%,transparent);cursor:pointer}
+    .tab-btn.active{background:var(--color-primary);color:#fff;border-color:var(--color-primary)}
+    .booking-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+    .field{display:flex;flex-direction:column;gap:.4rem}
+    .field.full{grid-column:1/-1}
+    label{font-size:var(--text-sm);font-weight:600}
+    input,select,textarea{width:100%;padding:.95rem 1rem;background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-md)}
+    textarea{min-height:130px;resize:vertical}
+    .form-note{font-size:var(--text-xs);color:var(--color-text-muted)}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-4);margin-top:var(--space-8)}
+    .stat{padding:var(--space-4);background:var(--color-surface);border-radius:var(--radius-lg);border:1px solid color-mix(in srgb,var(--color-text) 10%,transparent)}
+    .stat strong{display:block;font-size:var(--text-lg)}
+    section{padding:var(--space-12) 0}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-6)}
+    .section-head h2{font-size:var(--text-xl);font-family:var(--font-display)}
+    .section-head p{color:var(--color-text-muted);max-width:60ch}
+    .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-4);margin-bottom:var(--space-6)}
+    .property-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5)}
+    .card{background:var(--color-surface);border:1px solid color-mix(in srgb,var(--color-text) 10%,transparent);border-radius:var(--radius-xl);overflow:hidden;box-shadow:var(--shadow-sm)}
+    .card-media{aspect-ratio:16/11;background:linear-gradient(135deg,#dceceb,#f3e4d4);padding:var(--space-4);display:flex;align-items:end}
+    .city-pill{display:inline-flex;padding:.45rem .75rem;border-radius:999px;background:rgba(255,255,255,.88);font-size:var(--text-xs);font-weight:700;color:var(--color-text)}
+    .card-body{padding:var(--space-5)}
+    .card-top{display:flex;justify-content:space-between;gap:var(--space-4);align-items:start}
+    .card h3{font-size:1.15rem;line-height:1.25}
+    .muted{color:var(--color-text-muted)}
+    .amenities{display:flex;flex-wrap:wrap;gap:.55rem;margin:var(--space-4) 0}
+    .amenity{padding:.42rem .7rem;border-radius:999px;background:var(--color-surface-offset);font-size:var(--text-xs)}
+    .price-row{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);margin-top:var(--space-4)}
+    .price{font-weight:700}
+    .price small{display:block;color:var(--color-text-muted);font-weight:500}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-5)}
+    .feature{padding:var(--space-5);background:var(--color-surface);border-radius:var(--radius-xl);border:1px solid color-mix(in srgb,var(--color-text) 10%,transparent)}
+    .feature h3{margin:.8rem 0 .35rem}
+    .owner-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--space-8);align-items:start}
+    .owner-panel{padding:var(--space-6);background:linear-gradient(180deg,var(--color-surface),var(--color-surface-2));border-radius:var(--radius-xl);border:1px solid color-mix(in srgb,var(--color-text) 10%,transparent)}
+    .owner-points{list-style:none;display:grid;gap:var(--space-3);margin-top:var(--space-5)}
+    .owner-points li{padding-left:1.2rem;position:relative}
+    .owner-points li::before{content:"•";position:absolute;left:0;color:var(--color-primary)}
+    .footer{padding:var(--space-8) 0;border-top:1px solid color-mix(in srgb,var(--color-text) 10%,transparent)}
+    .footer-row{display:flex;justify-content:space-between;gap:var(--space-4);align-items:center;flex-wrap:wrap}
+    .toast{position:fixed;right:1rem;bottom:1rem;max-width:360px;background:var(--color-text);color:var(--color-bg);padding:1rem 1.1rem;border-radius:1rem;box-shadow:var(--shadow-md);opacity:0;transform:translateY(14px);pointer-events:none;transition:.25s ease;z-index:100}
+    .toast.show{opacity:1;transform:translateY(0)}
+    .empty{padding:var(--space-8);text-align:center;background:var(--color-surface);border-radius:var(--radius-xl);color:var(--color-text-muted);border:1px dashed var(--color-border)}
+    @media (max-width:980px){
+      .hero-grid,.owner-wrap,.property-grid,.feature-grid,.filters{grid-template-columns:1fr 1fr}
+      .stats{grid-template-columns:1fr}
+    }
+    @media (max-width:720px){
+      .menu-toggle{display:grid;place-items:center}
+      .nav-links{position:absolute;left:1rem;right:1rem;top:calc(100% + .6rem);background:var(--color-surface);border:1px solid color-mix(in srgb,var(--color-text) 10%,transparent);border-radius:1.25rem;padding:1rem;display:none;flex-direction:column;align-items:flex-start;box-shadow:var(--shadow-md)}
+      .nav-links.open{display:flex}
+      .hero-grid,.owner-wrap,.property-grid,.feature-grid,.filters,.booking-form{grid-template-columns:1fr}
+      .section-head,.footer-row{align-items:flex-start;flex-direction:column}
+      h1{max-width:14ch}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Rent Easy home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 11.5 12 4l9 7.5"></path>
+            <path d="M6.5 10.5V20h11V10.5"></path>
+            <path d="M10 20v-5h4v5"></path>
+          </svg>
+        </span>
+        <span>Rent Easy</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#discover">Discover</a></li>
+        <li><a href="#homes">Homes</a></li>
+        <li><a href="#hosting">Host a home</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="theme-toggle" data-theme-toggle aria-label="Switch theme">☾</button>
+        <a class="btn btn-primary" href="#hosting">List property</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">College project startup demo · India-first stays</span>
+          <h1>Book stays by night or rent homes for months.</h1>
+          <p>Rent Easy is a startup-style rental marketplace made for your college project. It includes short-stay booking, long-term rental options, property browsing, and owner listing forms similar to a real rental platform.</p>
+          <div class="stats" aria-label="Platform highlights">
+            <div class="stat"><strong>250+</strong><span class="muted">Demo properties across Indian cities</span></div>
+            <div class="stat"><strong>Nightly + monthly</strong><span class="muted">Two booking flows in one interface</span></div>
+            <div class="stat"><strong>Instant confirmation</strong><span class="muted">Simulated success flow for presentations</span></div>
+          </div>
+        </div>
+        <aside class="hero-card" id="discover">
+          <div class="search-tabs" role="tablist" aria-label="Booking type">
+            <button class="tab-btn active" data-mode="short" aria-selected="true">Short stay</button>
+            <button class="tab-btn" data-mode="long" aria-selected="false">Long stay</button>
+          </div>
+          <form id="bookingForm" class="booking-form">
+            <div class="field full">
+              <label for="location">Location</label>
+              <select id="location" required>
+                <option value="">Select city</option>
+                <option>Mumbai</option>
+                <option>Bengaluru</option>
+                <option>Goa</option>
+                <option>Jaipur</option>
+                <option>Delhi</option>
+                <option>Pune</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="checkin">Check-in</label>
+              <input id="checkin" type="date" required />
+            </div>
+            <div class="field" id="checkoutField">
+              <label for="checkout">Check-out</label>
+              <input id="checkout" type="date" required />
+            </div>
+            <div class="field" id="monthsField" hidden>
+              <label for="months">Rental duration</label>
+              <select id="months">
+                <option value="1">1 month</option>
+                <option value="3">3 months</option>
+                <option value="6">6 months</option>
+                <option value="12">12 months</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="guests">Guests</label>
+              <input id="guests" type="number" min="1" max="12" value="2" required />
+            </div>
+            <div class="field">
+              <label for="budget">Budget</label>
+              <select id="budget">
+                <option>₹2,000 - ₹5,000 / night</option>
+                <option>₹5,000 - ₹10,000 / night</option>
+                <option>₹40,000 - ₹80,000 / month</option>
+                <option>₹80,000+ premium</option>
+              </select>
+            </div>
+            <div class="field full">
+              <button class="btn btn-primary" type="submit">Check availability</button>
+            </div>
+            <p class="form-note full" id="modeNote">Short stay mode books nightly properties with check-in and check-out dates.</p>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <section id="homes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Featured homes</h2>
+            <p>These demo listings are built to show a realistic Airbnb-style interface with Indian locations, amenities, prices, and two rental modes.</p>
+          </div>
+        </div>
+        <div class="filters">
+          <div class="field"><label for="cityFilter">City</label><select id="cityFilter"><option value="all">All cities</option></select></div>
+          <div class="field"><label for="typeFilter">Property type</label><select id="typeFilter"><option value="all">All types</option><option>Apartment</option><option>Villa</option><option>Studio</option><option>Penthouse</option><option>Heritage home</option></select></div>
+          <div class="field"><label for="stayFilter">Rental mode</label><select id="stayFilter"><option value="all">All modes</option><option value="short">Short stay</option><option value="long">Long stay</option></select></div>
+          <div class="field"><label for="searchFilter">Search</label><input id="searchFilter" type="text" placeholder="Bandra, pool, workspace..." /></div>
+        </div>
+        <div class="property-grid" id="propertyGrid"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Platform features</h2>
+            <p>Your project theme was to build a startup with a working website, so this version includes realistic booking and hosting flows without needing a real business backend.</p>
+          </div>
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><h3>Nightly booking flow</h3><p class="muted">Guests can select city, travel dates, number of guests, and confirm a short stay using the booking form.</p></article>
+          <article class="feature"><h3>Long-term rental option</h3><p class="muted">Users can switch to long stay mode and rent homes for 1, 3, 6, or 12 months using the same interface.</p></article>
+          <article class="feature"><h3>Owner listing form</h3><p class="muted">Property owners can submit a house with pricing, city, amenities, and availability for a demo startup pitch.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="hosting">
+      <div class="container owner-wrap">
+        <div class="owner-panel" id="about">
+          <span class="eyebrow">For hosts</span>
+          <h2 style="font-family:var(--font-display);font-size:var(--text-xl);margin-top:1rem">List your home on Rent Easy</h2>
+          <p class="muted" style="margin-top:1rem">This host submission form is ideal for demos, viva presentations, and startup mockups because it looks like a real property onboarding flow.</p>
+          <ul class="owner-points">
+            <li>Add nightly and monthly prices in one form.</li>
+            <li>Choose if the home supports short stays, long stays, or both.</li>
+            <li>Collect owner details, location, amenities, and description.</li>
+          </ul>
+        </div>
+        <form id="hostForm" class="hero-card booking-form" aria-label="List property form">
+          <div class="field"><label for="ownerName">Owner name</label><input id="ownerName" type="text" required /></div>
+          <div class="field"><label for="ownerEmail">Email</label><input id="ownerEmail" type="email" required /></div>
+          <div class="field full"><label for="homeTitle">Property title</label><input id="homeTitle" type="text" placeholder="Modern 2BHK near metro" required /></div>
+          <div class="field"><label for="homeCity">City</label><input id="homeCity" type="text" required /></div>
+          <div class="field"><label for="homeType">Property type</label><select id="homeType" required><option value="">Select type</option><option>Apartment</option><option>Villa</option><option>Studio</option><option>Penthouse</option><option>Heritage home</option></select></div>
+          <div class="field"><label for="nightRate">Price per night</label><input id="nightRate" type="number" min="0" placeholder="4500" required /></div>
+          <div class="field"><label for="monthRate">Price per month</label><input id="monthRate" type="number" min="0" placeholder="85000" required /></div>
+          <div class="field"><label for="availabilityMode">Availability</label><select id="availabilityMode"><option>Short + Long stay</option><option>Short stay only</option><option>Long stay only</option></select></div>
+          <div class="field"><label for="amenities">Amenities</label><input id="amenities" type="text" placeholder="WiFi, AC, parking, kitchen" /></div>
+          <div class="field full"><label for="description">Description</label><textarea id="description" required></textarea></div>
+          <div class="field full"><button class="btn btn-primary" type="submit">Submit property</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <div>
+        <strong>Rent Easy</strong>
+        <p class="muted">Startup website demo for a college project. Frontend only, no real payments or real bookings.</p>
+      </div>
+      <div class="muted">Built with HTML, CSS, and JavaScript</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const properties = [
+      {title:'Sea View Apartment',city:'Mumbai',area:'Bandra West',type:'Apartment',short:true,long:true,night:5200,month:92000,rating:4.8,amenities:['WiFi','Kitchen','Sea view','Self check-in']},
+      {title:'Startup Studio Loft',city:'Bengaluru',area:'Koramangala',type:'Studio',short:true,long:true,night:3400,month:54000,rating:4.7,amenities:['Workspace','WiFi','AC','Metro access']},
+      {title:'Heritage Courtyard Home',city:'Jaipur',area:'Civil Lines',type:'Heritage home',short:true,long:false,night:6800,month:0,rating:4.9,amenities:['Breakfast','Garden','Parking','Caretaker']},
+      {title:'Palm Beach Villa',city:'Goa',area:'Anjuna',type:'Villa',short:true,long:true,night:8900,month:135000,rating:4.9,amenities:['Pool','Beach access','Chef kitchen','Balcony']},
+      {title:'Skyline Penthouse',city:'Delhi',area:'Vasant Kunj',type:'Penthouse',short:false,long:true,night:0,month:165000,rating:4.6,amenities:['Gym','Parking','Security','Terrace']},
+      {title:'Remote Work Flat',city:'Pune',area:'Kharadi',type:'Apartment',short:true,long:true,night:3100,month:48000,rating:4.5,amenities:['Workspace','WiFi','Washing machine','Power backup']}
+    ];
+
+    const propertyGrid = document.getElementById('propertyGrid');
+    const cityFilter = document.getElementById('cityFilter');
+    const typeFilter = document.getElementById('typeFilter');
+    const stayFilter = document.getElementById('stayFilter');
+    const searchFilter = document.getElementById('searchFilter');
+    const toast = document.getElementById('toast');
+    const navLinks = document.getElementById('navLinks');
+    const menuToggle = document.getElementById('menuToggle');
+    const themeToggle = document.querySelector('[data-theme-toggle]');
+    const tabs = [...document.querySelectorAll('.tab-btn')];
+    const checkoutField = document.getElementById('checkoutField');
+    const monthsField = document.getElementById('monthsField');
+    const modeNote = document.getElementById('modeNote');
+    const bookingForm = document.getElementById('bookingForm');
+    const hostForm = document.getElementById('hostForm');
+
+    function showToast(message){
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(()=>toast.classList.remove('show'),3200);
+    }
+
+    function formatINR(value){
+      return new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(value);
+    }
+
+    function renderCities(){
+      [...new Set(properties.map(p=>p.city))].sort().forEach(city=>{
+        const opt=document.createElement('option');
+        opt.value=city; opt.textContent=city; cityFilter.appendChild(opt);
+      });
+    }
+
+    function renderProperties(){
+      const city = cityFilter.value;
+      const type = typeFilter.value;
+      const stay = stayFilter.value;
+      const query = searchFilter.value.trim().toLowerCase();
+      const filtered = properties.filter(p=>{
+        const matchesCity = city === 'all' || p.city === city;
+        const matchesType = type === 'all' || p.type === type;
+        const matchesStay = stay === 'all' || (stay === 'short' ? p.short : p.long);
+        const text = `${p.title} ${p.city} ${p.area} ${p.type} ${p.amenities.join(' ')}`.toLowerCase();
+        const matchesQuery = !query || text.includes(query);
+        return matchesCity && matchesType && matchesStay && matchesQuery;
+      });
+
+      if(!filtered.length){
+        propertyGrid.innerHTML = '<div class="empty">No homes match these filters. Try another city, type, or rental mode.</div>';
+        return;
+      }
+
+      propertyGrid.innerHTML = filtered.map((p,i)=>`
+        <article class="card">
+          <div class="card-media">
+            <span class="city-pill">${p.city} · ${p.area}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <div>
+                <h3>${p.title}</h3>
+                <p class="muted">${p.type} · ⭐ ${p.rating}</p>
+              </div>
+              <span class="amenity">${p.short && p.long ? 'Short + Long' : p.short ? 'Short stay' : 'Long stay'}</span>
+            </div>
+            <div class="amenities">
+              ${p.amenities.map(a=>`<span class="amenity">${a}</span>`).join('')}
+            </div>
+            <div class="price-row">
+              <div class="price">
+                ${p.short ? `${formatINR(p.night)} <small>per night</small>` : `${formatINR(p.month)} <small>per month</small>`}
+              </div>
+              <button class="btn btn-secondary" data-book-index="${i}">Book</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function setMode(mode){
+      tabs.forEach(btn=>{
+        const active = btn.dataset.mode === mode;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      if(mode === 'short'){
+        checkoutField.hidden = false;
+        document.getElementById('checkout').required = true;
+        monthsField.hidden = true;
+        document.getElementById('months').required = false;
+        modeNote.textContent = 'Short stay mode books nightly properties with check-in and check-out dates.';
+      } else {
+        checkoutField.hidden = true;
+        document.getElementById('checkout').required = false;
+        monthsField.hidden = false;
+        document.getElementById('months').required = true;
+        modeNote.textContent = 'Long stay mode rents homes for multiple months with a move-in date and selected duration.';
+      }
+      bookingForm.dataset.mode = mode;
+    }
+
+    tabs.forEach(btn=>btn.addEventListener('click',()=>setMode(btn.dataset.mode)));
+    [cityFilter,typeFilter,stayFilter,searchFilter].forEach(el=>el.addEventListener('input',renderProperties));
+
+    bookingForm.addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const mode = bookingForm.dataset.mode || 'short';
+      const city = document.getElementById('location').value;
+      if(!city){showToast('Please select a city first.');return;}
+      if(mode === 'short'){
+        showToast(`Demo booking confirmed for a short stay in ${city}. In a real startup, this would save data and process payment.`);
+      } else {
+        const months = document.getElementById('months').value;
+        showToast(`Demo long-term rental request submitted for ${months} month(s) in ${city}.`);
+      }
+      bookingForm.reset();
+      setMode(mode);
+    });
+
+    hostForm.addEventListener('submit',(e)=>{
+      e.preventDefault();
+      const newProperty = {
+        title: document.getElementById('homeTitle').value,
+        city: document.getElementById('homeCity').value,
+        area: 'New listing',
+        type: document.getElementById('homeType').value,
+        short: !document.getElementById('availabilityMode').value.includes('Long stay only'),
+        long: !document.getElementById('availabilityMode').value.includes('Short stay only'),
+        night: Number(document.getElementById('nightRate').value) || 0,
+        month: Number(document.getElementById('monthRate').value) || 0,
+        rating: 4.8,
+        amenities: (document.getElementById('amenities').value || 'WiFi').split(',').map(v=>v.trim()).filter(Boolean)
+      };
+      properties.unshift(newProperty);
+      if(![...cityFilter.options].some(o=>o.value === newProperty.city)){
+        const opt=document.createElement('option'); opt.value=newProperty.city; opt.textContent=newProperty.city; cityFilter.appendChild(opt);
+      }
+      renderProperties();
+      hostForm.reset();
+      showToast('Property submitted successfully in demo mode. Your new listing now appears in the featured homes section.');
+    });
+
+    document.addEventListener('click',(e)=>{
+      const btn = e.target.closest('[data-book-index]');
+      if(!btn) return;
+      const card = properties[Number(btn.dataset.bookIndex)];
+      showToast(`You selected ${card.title} in ${card.city}. This is a frontend demo booking flow for your college project.`);
+    });
+
+    menuToggle.addEventListener('click',()=>navLinks.classList.toggle('open'));
+    document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+    themeToggle.addEventListener('click',()=>{
+      const html = document.documentElement;
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      themeToggle.textContent = next === 'dark' ? '☀' : '☾';
+    });
+
+    setMode('short');
+    renderCities();
+    renderProperties();
+  </script>
+</body>
+</html>
